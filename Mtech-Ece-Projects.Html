@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSE Project Types</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('./Mtech-Image/Mtech-Ece.jpg') no-repeat center center fixed;
+            background-size: cover;
+            animation: moveBg 30s linear infinite;
+        }
+
+        @keyframes moveBg {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .top-content {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #d60622, #e0060af1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease-in-out;
+        }
+
+        .section-title:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 10px rgba(255, 75, 43, 0.7), 0 0 20px rgba(66, 10, 233, 0.6);
+            animation: pulse 1s ease-in-out infinite alternate;
+            cursor: default;
+
+        }
+
+        .container {
+            padding: 40px 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card-grid {
+            width: 280px;
+        }
+
+        .card {
+            position: relative;
+            border-radius: 15px;
+            background: rgba(224, 100, 241, 0.514);
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(23, 3, 3, 0.237);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #0a8e4e, #3709ab, #c14d05);
+            z-index: -1;
+            border-radius: 18px;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-body {
+            background: rgba(222, 216, 219, 0.925);
+            border-radius: 12px;
+        }
+
+        .card-body i {
+            font-size: 2.5rem;
+            color: #054e7bda;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2b2d42;
+        }
+
+        .card-buttons a {
+            display: block;
+            margin-top: 15px;
+            background: linear-gradient(to right, #0ceb61, #e4ed2d);
+            border: none;
+            color: #000;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .card-buttons a:hover {
+            background: linear-gradient(to left, #161702, #0ceb61);
+        }
+
+        .animate-left {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card-grid {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Heading -->
+    <div class="top-content animate-left">
+        <h2 class="section-title">ECE PROJECT TYPES</h2>
+    </div>
+
+    <!-- Cards -->
+    <div class="container animate-left d-flex gap-5">
+
+        <!-- Major Projects Card -->
+        <div class="card-grid">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-bolt"></i>
+                    <h4 class="card-title">ECE</h4>
+                    <div class="card-buttons">
+                        <a href="Mtech-Ece-Major.Html" class="btn">Major Projects</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Projects Card -->
+        <div class="card-grid">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-bolt"></i>
+                    <h4 class="card-title">ECE</h4>
+                    <div class="card-buttons">
+                        <a href="Mtech-Ece-Mini.Html" class="btn">Mini Projects</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript (Optional Modal Script Placeholder) -->
+    <script>
+        // Placeholder if modal needed in the future
+        const modal = document.getElementById("registerModal");
+        const btn = document.getElementById("registerBtn");
+        const span = document.getElementById("closeModal");
+
+        if (btn && modal && span) {
+            btn.onclick = () => modal.style.display = "flex";
+            span.onclick = () => modal.style.display = "none";
+            window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+        }
+    </script>
+
+</body>
+
+</html>

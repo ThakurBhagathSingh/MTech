@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="#">Projects</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link nav-protected" href="mtech.html">M.Tech</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="btech.html">B.Tech</a>
+        </li>
+      </ul>
+      <div id="navbar-links-auth"></div>
+    </div>
+  </div>
+</nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const authContainer = document.getElementById("navbar-links-auth");
+  const protectedLinks = document.querySelectorAll(".nav-protected");
+
+  const loggedIn = localStorage.getItem("customerLoggedIn") === "true";
+  const customerName = localStorage.getItem("customerName");
+
+  if (loggedIn && customerName) {
+    showUserUI(customerName);
+  } else {
+    authContainer.innerHTML = `<a href="login.html" class="btn btn-primary btn-sm">Login</a>`;
+  }
+
+  protectedLinks.forEach(link => {
+    link.addEventListener("click", function (e) {
+      if (!loggedIn) {
+        e.preventDefault();
+        localStorage.setItem("redirectAfterLogin", this.getAttribute("href"));
+        window.location.href = "login.html";
+      }
+    });
+  });
+
+  function showUserUI(name) {
+    authContainer.innerHTML = `
+      <span class="me-2 text-black">Welcome, ${name}</span>
+      <button class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>
+    `;
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+      localStorage.removeItem("customerLoggedIn");
+      localStorage.removeItem("customerName");
+      localStorage.removeItem("redirectAfterLogin");
+      location.reload();
+    });
+  }
+});
+</script>
